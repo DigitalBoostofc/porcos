@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Viabilidade — Monitoramento IA do Chiqueirão</title>
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --bg-alt: #ffffff;
+    --text: #1f2420;
+    --text-muted: #5a6259;
+    --border: #ddd6cb;
+    --accent: #2f6b4f;
+    --accent-soft: #e4efe7;
+    --warn-bg: #fbf1e0;
+    --warn-border: #e0b96b;
+    --warn-text: #6b4d16;
+    --good-bg: #eaf6ee;
+    --good-text: #205c3a;
+    --table-head: #eef0e9;
+    --shadow: 0 1px 2px rgba(20,20,10,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14170f;
+      --bg-alt: #1b1f18;
+      --text: #eceee7;
+      --text-muted: #a7ada0;
+      --border: #333a2c;
+      --accent: #6fcf9b;
+      --accent-soft: #1f2f26;
+      --warn-bg: #2e2510;
+      --warn-border: #7a5a1e;
+      --warn-text: #e3c27f;
+      --good-bg: #16281d;
+      --good-text: #7fd6a4;
+      --table-head: #202519;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14170f;
+    --bg-alt: #1b1f18;
+    --text: #eceee7;
+    --text-muted: #a7ada0;
+    --border: #333a2c;
+    --accent: #6fcf9b;
+    --accent-soft: #1f2f26;
+    --warn-bg: #2e2510;
+    --warn-border: #7a5a1e;
+    --warn-text: #e3c27f;
+    --good-bg: #16281d;
+    --good-text: #7fd6a4;
+    --table-head: #202519;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f5f1;
+    --bg-alt: #ffffff;
+    --text: #1f2420;
+    --text-muted: #5a6259;
+    --border: #ddd6cb;
+    --accent: #2f6b4f;
+    --accent-soft: #e4efe7;
+    --warn-bg: #fbf1e0;
+    --warn-border: #e0b96b;
+    --warn-text: #6b4d16;
+    --good-bg: #eaf6ee;
+    --good-text: #205c3a;
+    --table-head: #eef0e9;
+    --shadow: 0 1px 2px rgba(20,20,10,0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+  header.hero {
+    padding: 2.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  h1 { font-size: 1.9rem; margin: 0 0 0.5rem; line-height: 1.25; }
+  .subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 60ch; }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem;
+    margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-muted);
+  }
+  .meta-row strong { color: var(--text); }
+
+  nav.toc {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 0.6rem; }
+  nav.toc ol { columns: 2; column-gap: 2rem; margin: 0; padding-left: 1.2rem; font-size: 0.92rem; }
+  nav.toc li { margin-bottom: 0.35rem; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  section { margin-bottom: 3rem; scroll-margin-top: 1.5rem; }
+  section h2 {
+    font-size: 1.35rem;
+    border-bottom: 2px solid var(--accent-soft);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+  section h2 .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 0.4rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 0.6rem; }
+  p { margin: 0 0 1rem; }
+  ul, ol.plain { margin: 0 0 1rem; padding-left: 1.3rem; }
+  li { margin-bottom: 0.35rem; }
+
+  .card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+  }
+  .card.good { background: var(--good-bg); border-color: var(--good-text); }
+  .card.good strong { color: var(--good-text); }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem;
+    margin: 1.25rem 0;
+  }
+  .stat {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .stat .value { font-size: 1.4rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat .label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+  .table-scroll { overflow-x: auto; margin: 1rem 0 1.4rem; border: 1px solid var(--border); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border); white-space: normal; }
+  thead th { background: var(--table-head); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+  tbody tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .recommended-row td { background: var(--accent-soft); font-weight: 600; }
+
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+    margin: 1.25rem 0; font-size: 0.92rem;
+  }
+  .flow .step {
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.6rem 0.9rem; box-shadow: var(--shadow);
+  }
+  .flow .arrow { color: var(--text-muted); font-size: 1.1rem; }
+
+  .note {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    margin: 1rem 0;
+  }
+  .note strong { display: block; margin-bottom: 0.2rem; }
+
+  .source { font-size: 0.78rem; color: var(--text-muted); margin-top: -0.5rem; }
+  .source a { color: var(--text-muted); }
+
+  .phase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+  .phase {
+    border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem;
+    background: var(--bg-alt); box-shadow: var(--shadow);
+  }
+  .phase .phase-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; }
+  .phase h4 { margin: 0.3rem 0 0.5rem; font-size: 1rem; }
+  .phase ul { padding-left: 1.1rem; font-size: 0.88rem; margin: 0.5rem 0; }
+  .phase .cost { font-weight: 700; margin-top: 0.5rem; }
+
+  footer { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 3rem; font-size: 0.82rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Relatório de viabilidade — uso interno</div>
+  <h1>Monitoramento por câmeras + IA no chiqueirão</h1>
+  <p class="subtitle">Planejamento técnico em alto nível e análise de custo x benefício para decidir se vale investir em um piloto de baixo custo antes de qualquer expansão.</p>
+  <div class="meta-row">
+    <span><strong>Escala da operação:</strong> 64 baias · ~1.280 porcos</span>
+    <span><strong>Infraestrutura atual:</strong> 4 câmeras Dahua + NVR (modelo a confirmar)</span>
+    <span><strong>Internet:</strong> estável (banda larga)</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Neste relatório</h2>
+  <ol>
+    <li><a href="#resumo">Resumo executivo</a></li>
+    <li><a href="#problema">Problema e objetivo</a></li>
+    <li><a href="#atual">Situação atual</a></li>
+    <li><a href="#proposta">Proposta técnica do MVP</a></li>
+    <li><a href="#abordagens">Comparativo de abordagens</a></li>
+    <li><a href="#escopo">Escopo do piloto</a></li>
+    <li><a href="#custo">Estimativa de custo</a></li>
+    <li><a href="#beneficio">Estimativa de benefício</a></li>
+    <li><a href="#payback">Custo x benefício e payback</a></li>
+    <li><a href="#roadmap">Roadmap de evolução</a></li>
+    <li><a href="#riscos">Riscos e premissas a confirmar</a></li>
+    <li><a href="#recomendacao">Recomendação final</a></li>
+  </ol>
+</nav>
+
+<section id="resumo">
+  <h2><span class="num">1.</span>Resumo executivo</h2>
+  <p>O chiqueirão tem 64 baias e cerca de 1.280 porcos, mas hoje conta com apenas 4 câmeras instaladas e nenhuma leitura automatizada — a detecção de problemas de saúde e a checagem da rotina dos funcionários dependem inteiramente de rondas manuais. Isso significa que animais doentes ou caídos podem passar horas sem serem notados, e não há como confirmar remotamente se as baias estão sendo checadas no horário certo.</p>
+  <p>A recomendação deste relatório é iniciar com um <strong>piloto de baixo investimento</strong>, usando as 4 câmeras já instaladas, para validar se a IA consegue de fato identificar sinais úteis (porco caído/imóvel, briga, aglomeração anormal) antes de qualquer investimento maior em câmeras, sensores ou hardware especializado.</p>
+  <div class="stat-grid">
+    <div class="stat"><div class="value">R$ 4.500–9.500</div><div class="label">Investimento inicial do piloto (única vez)</div></div>
+    <div class="stat"><div class="value">R$ 350–1.750</div><div class="label">Custo recorrente estimado / mês</div></div>
+    <div class="stat"><div class="value">4 baias</div><div class="label">Cobertura do piloto (de 64)</div></div>
+    <div class="stat"><div class="value">~4–8 semanas</div><div class="label">Tempo estimado até primeiros resultados</div></div>
+  </div>
+  <div class="note"><strong>Importante</strong> Todos os valores deste relatório são estimativas de mercado ou cálculos ilustrativos, claramente sinalizados ao longo do texto. Nenhum número deve ser tratado como cotação fechada — a seção 11 lista o que precisa ser confirmado antes de qualquer compra.</div>
+</section>
+
+<section id="problema">
+  <h2><span class="num">2.</span>Problema e objetivo</h2>
+  <p>Duas dores concretas motivam este projeto:</p>
+  <ul>
+    <li><strong>Detecção tardia de doenças/mortalidade.</strong> Com 64 baias e rondas manuais, um porco doente ou caído pode não ser percebido por horas — tempo que reduz a chance de tratamento a tempo e aumenta o risco de perda do animal.</li>
+    <li><strong>Falta de visibilidade sobre a rotina dos funcionários.</strong> Não há como confirmar remotamente se todas as baias estão sendo checadas, alimentadas e limpas no horário esperado.</li>
+  </ul>
+  <p>O objetivo do sistema é usar as câmeras já existentes (e futuramente mais câmeras e sensores) para automatizar parte dessa vigilância, priorizando primeiro a <strong>saúde/comportamento dos porcos</strong> e, como benefício adicional dentro do mesmo pipeline, a <strong>rotina dos funcionários</strong>.</p>
+</section>
+
+<section id="atual">
+  <h2><span class="num">3.</span>Situação atual</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><td>Instalação</td><td>Chiqueirão de 20 m × 110 m, 64 baias</td></tr>
+        <tr><td>Rebanho</td><td>~20 porcos/baia → ~1.280 animais</td></tr>
+        <tr><td>Câmeras</td><td>4 unidades, marca Dahua, com gravador (NVR) central</td></tr>
+        <tr><td>Modelo do NVR</td><td>Não confirmado — precisa visita técnica ao local</td></tr>
+        <tr><td>Conectividade</td><td>Internet banda larga estável no local</td></tr>
+        <tr><td>Automação hoje</td><td>Nenhuma — apenas gravação, sem leitura por IA</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A maioria dos NVRs Dahua expõe stream de vídeo via <strong>RTSP</strong> (protocolo padrão de câmeras IP), o que normalmente permite capturar imagem das câmeras já instaladas sem trocar hardware — mas isso precisa ser confirmado assim que o modelo do NVR for identificado.</p>
+</section>
+
+<section id="proposta">
+  <h2><span class="num">4.</span>Proposta técnica do MVP</h2>
+  <p>Em vez de processar vídeo contínuo (caro e desnecessário para o objetivo), o piloto captura <strong>frames periódicos</strong> de cada câmera e envia cada imagem para uma IA de visão, que classifica sinais de interesse. Um alerta é gerado apenas quando algo relevante é detectado.</p>
+  <div class="flow">
+    <div class="step">📷 Câmera Dahua (RTSP)</div>
+    <div class="arrow">→</div>
+    <div class="step">🖥️ Mini-PC local captura 1 frame a cada poucos minutos</div>
+    <div class="arrow">→</div>
+    <div class="step">🧠 IA de visão classifica a imagem</div>
+    <div class="arrow">→</div>
+    <div class="step">🔔 Alerta / painel simples</div>
+  </div>
+  <p>Esse desenho evita dois extremos caros: (a) mandar vídeo contínuo para uma API de nuvem (custo por minuto inviabiliza operação 24/7), e (b) comprar hardware de IA dedicado antes de saber se a detecção funciona bem no ambiente real do chiqueirão.</p>
+</section>
+
+<section id="abordagens">
+  <h2><span class="num">5.</span>Comparativo de abordagens técnicas</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Abordagem</th><th>Custo inicial</th><th>Custo recorrente</th><th>Esforço de desenvolvimento</th><th>Quando faz sentido</th></tr>
+      </thead>
+      <tbody>
+        <tr class="recommended-row">
+          <td>① IA multimodal em nuvem sobre frames periódicos <em>(recomendado p/ MVP)</em></td>
+          <td class="num">Baixo</td>
+          <td class="num">Variável (por imagem)</td>
+          <td class="num">Baixo</td>
+          <td>Validar rápido se a IA capta sinais úteis, sem comprometer hardware</td>
+        </tr>
+        <tr>
+          <td>② IA local especializada (edge, modelo tipo YOLO)</td>
+          <td class="num">Médio-alto</td>
+          <td class="num">Baixo/nenhum</td>
+          <td class="num">Alto</td>
+          <td>Depois de validado, para operar em escala (várias dezenas de câmeras) sem custo por imagem</td>
+        </tr>
+        <tr>
+          <td>③ Híbrido (① no piloto → ② na expansão)</td>
+          <td class="num">Baixo no início</td>
+          <td class="num">Cresce, depois cai</td>
+          <td class="num">Baixo → alto</td>
+          <td>Caminho recomendado: só investe em modelo próprio depois de confirmar valor</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A opção ① é mais barata para validar, mas fica cara em escala: com 24h de amostragem contínua em muitas câmeras, o custo por imagem se multiplica rapidamente. Por isso a recomendação é usar ① apenas no piloto e migrar para ② se o projeto for expandido para mais baias (ver seção 10).</p>
+</section>
+
+<section id="escopo">
+  <h2><span class="num">6.</span>Escopo do piloto</h2>
+  <p><strong>Dentro do escopo do MVP:</strong></p>
+  <ul>
+    <li>Uso das 4 câmeras Dahua já instaladas, cobrindo 4 baias (~80 porcos, ~6% do plantel)</li>
+    <li>Detecção de porco caído/imóvel por período prolongado</li>
+    <li>Detecção de brigas/agitação anormal</li>
+    <li>Detecção de aglomeração fora do padrão</li>
+    <li>Registro de presença de funcionário na baia (rotina), aproveitando o mesmo pipeline de imagem</li>
+    <li>Painel simples com lista de alertas recentes (sem necessidade de app dedicado nesta fase)</li>
+  </ul>
+  <p><strong>Fora do escopo do MVP</strong> (fica para as fases seguintes, seção 10):</p>
+  <ul>
+    <li>Sensores IoT (temperatura, umidade, qualidade do ar, consumo de ração/água)</li>
+    <li>Cobertura das outras 60 baias</li>
+    <li>Modelo de IA especializado/treinado (fase de escala)</li>
+    <li>Identificação individual de porcos ou funcionários</li>
+  </ul>
+</section>
+
+<section id="custo">
+  <h2><span class="num">7.</span>Estimativa de custo do MVP</h2>
+  <h3>Investimento inicial (única vez)</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Item</th><th class="num">Estimativa</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Câmeras</td><td class="num">R$ 0</td><td>Reaproveita as 4 câmeras Dahua já instaladas</td></tr>
+        <tr><td>Mini-PC / gateway local</td><td class="num">R$ 700 – 1.500</td><td>Só precisa capturar frame e chamar a API — dispensa GPU dedicada nesta fase</td></tr>
+        <tr><td>Desenvolvimento do pipeline</td><td class="num">R$ 3.000 – 8.000</td><td>Captura RTSP, integração com IA de visão, painel simples de alertas — faixa de referência para dev freelancer; pode ser menor se feito internamente</td></tr>
+        <tr><td><strong>Total inicial</strong></td><td class="num"><strong>R$ 4.500 – 9.500</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Custo recorrente mensal</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Item</th><th class="num">Estimativa</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Chamadas de API de IA de visão</td><td class="num">R$ 350 – 1.750/mês</td><td>Ilustrativo: 1 frame a cada 5 min por câmera × 4 câmeras × 24h ≈ 34.500 imagens/mês, a R$0,01–0,05/imagem</td></tr>
+        <tr><td>Hospedagem do painel de alertas</td><td class="num">R$ 0 – 50/mês</td><td>Cabe em camada gratuita da maioria dos provedores nesta escala</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><strong>Premissa a validar</strong> O custo por imagem varia por provedor/modelo de IA multimodal e não foi cotado formalmente — a faixa acima é uma estimativa de mercado. Recomendo testar com uma amostra real de imagens do chiqueirão antes de fechar o orçamento definitivo.</div>
+  <p class="source">Fontes de mercado: preços de câmera/NVR Dahua (TudoForte, Magazine Luiza, Mercado Livre); custo de nuvem de vídeo contínuo (AWS Rekognition Video, Google Video Intelligence — usado para descartar a abordagem de vídeo contínuo); GitHub Pages Limits (docs.github.com).</p>
+</section>
+
+<section id="beneficio">
+  <h2><span class="num">8.</span>Estimativa de benefício</h2>
+  <p>O cálculo abaixo é <strong>ilustrativo</strong> — a taxa de mortalidade real da granja do pai ainda não foi confirmada. Ele serve para dar uma ordem de grandeza, não uma previsão exata.</p>
+  <div class="card">
+    <p><strong>Cálculo ilustrativo (mortalidade evitável):</strong></p>
+    <ul>
+      <li>Rebanho total: ~1.280 porcos</li>
+      <li>Premissa: detecção tardia contribui para ~2% de perda adicional evitável ao ano <em>(a validar com dados reais da granja)</em> → ~26 porcos/ano</li>
+      <li>Premissa: detecção mais rápida evita metade dessa perda → ~13 porcos/ano salvos</li>
+      <li>Valor de mercado do suíno terminado (~120 kg): ~R$ 1.060/animal <em>(CEPEA, SP-5, jan/2026)</em></li>
+      <li><strong>Benefício ilustrativo: ~R$ 13.780/ano</strong> só na redução de mortalidade — considerando apenas as 4 baias do piloto, esse número escala proporcionalmente à cobertura</li>
+    </ul>
+  </div>
+  <p>Além da mortalidade, há dois benefícios difíceis de quantificar sem dados adicionais, mas relevantes para a decisão final:</p>
+  <ul>
+    <li><strong>Tempo de mão de obra:</strong> alertas automáticos podem reduzir o tempo gasto em rondas preventivas, liberando funcionários para outras tarefas.</li>
+    <li><strong>Conformidade de rotina:</strong> visibilidade sobre se as baias estão sendo checadas no horário certo, reduzindo risco de falhas de manejo não percebidas.</li>
+  </ul>
+</section>
+
+<section id="payback">
+  <h2><span class="num">9.</span>Custo x benefício e payback</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><td>Investimento ano 1 (setup + 12 meses recorrente)</td><td class="num">R$ 8.700 – 30.500</td></tr>
+        <tr><td>Benefício ilustrativo ano 1 (só mortalidade evitada, piloto)</td><td class="num">~R$ 13.780</td></tr>
+        <tr><td>Payback isolado (só mortalidade)</td><td class="num">~8 a 27 meses, dependendo do cenário de custo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card good">
+    <p><strong>Leitura:</strong> no cenário mais barato de desenvolvimento e API, o piloto se paga dentro do primeiro ano só com a redução de mortalidade estimada. No cenário mais caro, o payback isolado passa de um ano — mas ainda assim os ganhos de mão de obra e conformidade de rotina (não quantificados acima) tendem a melhorar esse retorno. O risco financeiro do piloto é baixo (teto de ~R$9.500 de investimento único) frente ao potencial de validação de um problema real.</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h2><span class="num">10.</span>Roadmap de evolução</h2>
+  <div class="phase-grid">
+    <div class="phase">
+      <div class="phase-tag">Fase 1 — agora</div>
+      <h4>Piloto MVP</h4>
+      <ul>
+        <li>4 câmeras já existentes</li>
+        <li>IA em nuvem sobre frames periódicos</li>
+        <li>Sem sensores</li>
+      </ul>
+      <div class="cost">R$ 4.500–9.500 + R$ 350–1.750/mês</div>
+    </div>
+    <div class="phase">
+      <div class="phase-tag">Fase 2 — se validado</div>
+      <h4>Expansão parcial + sensores</h4>
+      <ul>
+        <li>+20 câmeras (24 baias no total, ~38%)</li>
+        <li>Sensores de temperatura/umidade e amônia nas baias piloto</li>
+        <li>Gateway LoRaWAN</li>
+      </ul>
+      <div class="cost">≈ R$ 10.000–20.000 (câmeras) + R$ 3.300–6.700 (sensores/gateway)</div>
+    </div>
+    <div class="phase">
+      <div class="phase-tag">Fase 3 — cobertura total</div>
+      <h4>64 baias completas</h4>
+      <ul>
+        <li>+60 câmeras cobrindo todas as baias</li>
+        <li>Migração para IA local especializada (edge) — custo de API em nuvem não escala bem nesse volume</li>
+        <li>Sensores em todas as baias</li>
+      </ul>
+      <div class="cost">≈ R$ 21.000–42.000 (câmeras) + hardware de IA local (R$ 3.000–8.000) + sensores em escala</div>
+    </div>
+  </div>
+  <p>A migração da abordagem ① (nuvem) para ② (modelo local) na Fase 3 não é opcional: rodando a mesma amostragem em 64 câmeras em vez de 4, o custo recorrente de API seria ~16× maior — o que torna um modelo local mais barato no longo prazo a partir de certa escala.</p>
+</section>
+
+<section id="riscos">
+  <h2><span class="num">11.</span>Riscos e premissas a confirmar</h2>
+  <ul>
+    <li><strong>Modelo do NVR Dahua</strong> — precisa de visita técnica para confirmar se expõe RTSP e quantos streams simultâneos suporta sem sobrecarregar a rede local.</li>
+    <li><strong>Taxa real de mortalidade/perdas atual</strong> — o cálculo de benefício da seção 8 usa uma premissa ilustrativa; números reais da granja tornam a análise muito mais confiável.</li>
+    <li><strong>Custo real por imagem da API de IA</strong> — a faixa usada é uma estimativa de mercado; recomenda-se um teste piloto pequeno para medir o custo real antes de comprometer orçamento maior.</li>
+    <li><strong>Qualidade da imagem das câmeras existentes</strong> — posição, ângulo e iluminação das 4 câmeras atuais podem não ter sido pensadas para leitura por IA; pode ser necessário reposicionar antes do piloto.</li>
+    <li><strong>Aceite da equipe</strong> — funcionários precisam ser informados sobre o monitoramento de rotina, inclusive por questões trabalhistas/de privacidade.</li>
+  </ul>
+</section>
+
+<section id="recomendacao">
+  <h2><span class="num">12.</span>Recomendação final</h2>
+  <div class="card good">
+    <p><strong>Seguir com o piloto MVP</strong> (Fase 1): investimento único de até ~R$9.500 e risco financeiro baixo, usando a infraestrutura de câmeras já existente. Antes de iniciar a implementação, os dois passos que mais reduzem incerteza são: (1) visita técnica para confirmar o modelo do NVR e a viabilidade de RTSP, e (2) levantar a taxa real de mortalidade/perdas da granja para substituir a premissa ilustrativa da seção 8 por um número real. Com o piloto validado, a expansão (Fase 2 e 3) passa a ser uma decisão informada por dados reais de campo, não apenas por estimativas de mercado.</p>
+  </div>
+</section>
+
+<footer>
+  Relatório de viabilidade gerado para apoiar decisão de investimento. Números de mercado e benchmarks setoriais levantados via pesquisa pública em jan/2026 (fontes citadas nas seções relevantes); premissas específicas da granja marcadas explicitamente como estimativas a confirmar.
+</footer>
+
+</div>
+</body>
+</html>
